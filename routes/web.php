@@ -8,6 +8,10 @@ use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\MataKuliahController; 
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\LaporanController; 
+use App\Http\Controllers\KeamananController;
+
+Route::get('/lab-keamanan', [KeamananController::class, 'index']);
+Route::post('/lab-keamanan/komentar', [KeamananController::class, 'simpanKomentar']);
 
 Route::prefix('matakuliah')->group(function () {
     Route::get('/', [MataKuliahController::class, 'index']);
